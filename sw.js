@@ -1,4 +1,4 @@
-const CACHE='pi-bandit-v1';const NAMES=['41-s00.bin', '45-s01.bin', '48-s02.bin', '52-s03.bin', '60-s04.bin', '57-s05.bin', '67-s06.bin', '59-s07.bin', '62-s08.bin', '63-s09.bin', '66-s10.bin'];const N=NAMES.length;
+const CACHE='pi-stage1-v1';const NAMES=['55-s00.bin','56-s01.bin','57-s02.bin','66-s03.bin','59-s04.bin','60-s05.bin','62-s06.bin','64-s07.bin','65-s08.bin','67-s09.bin','68-s10.bin','85-s11.bin','70-s12.bin','71-s13.bin','72-s14.bin','73-s15.bin','74-s16.bin','75-s17.bin','76-s18.bin','79-s19.bin','78-s20.bin','80-s21.bin','82-s22.bin','83-s23.bin'];const N=NAMES.length;
 const MIME={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',js:'text/javascript',css:'text/css',html:'text/html',svg:'image/svg+xml',json:'application/json',webmanifest:'application/manifest+json',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',txt:'text/plain'};
 async function unpack(buf){
   const dv=new DataView(buf),u8=new Uint8Array(buf);
@@ -18,6 +18,6 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url); if(u.origin!==location.origin)return;
   let path=u.pathname; if(path==='/play'||path==='/play/')path='/index.html';
-  if(path==='/'||path==='/sw.js'||/^\/\d+-s\d\d\.bin$/.test(path))return;
+  if(path==='/'||path==='/sw.js'||/^\/(\d+-)?s\d\d\.bin$/.test(path))return;
   e.respondWith((async()=>{const c=await caches.open(CACHE);const m=await c.match(path);return m||fetch(e.request);})());
 });
