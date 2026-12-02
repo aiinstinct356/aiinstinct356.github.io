@@ -1,9 +1,12 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Past Influence test</title>
 <style>body{background:#0b1218;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}</style></head>
-<body><div id="m">Loading game (about 10 MB, first time only)...</div>
+<body><div id="m">Loading game (about 10 MB, first time or after an update)...</div>
 <script>
 (async()=>{try{
  const reg=await navigator.serviceWorker.register('/sw.js');
+ try{await reg.update();}catch(e){}
+ const w=reg.installing||reg.waiting;
+ if(w&&w.state!=='activated'){await new Promise(res=>{w.addEventListener('statechange',()=>{if(w.state==='activated'||w.state==='redundant')res()});setTimeout(res,120000);});}
  await navigator.serviceWorker.ready;
  for(let i=0;i<100&&!navigator.serviceWorker.controller;i++)await new Promise(r=>setTimeout(r,200));
  location.replace('/play/');
